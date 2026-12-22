@@ -1,0 +1,32 @@
+name: "panel_genotype_gvcf"
+description: "Genotype panel sites from a GVCF, including homozygous-reference blocks"
+keywords:
+  - variant panel
+  - genotype
+tools:
+  - "pysam":
+      description: "pysam"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: "e.g. [ id:'caffeine' ]"
+    - sites:
+        type: file
+        description: "Sites TSV"
+  - - gvcf:
+        type: file
+        description: "Single-sample GVCF"
+    - tbi:
+        type: file
+        description: "Index"
+output:
+  genotypes:
+    - - meta:
+          type: map
+          description: "Sample or panel information"
+      - ${prefix}.short.tsv:
+          type: file
+          description: "rsid, short_gt, dp, gq"
+authors:
+  - "@SergioVargasRamirez"

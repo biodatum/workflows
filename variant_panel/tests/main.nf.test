@@ -1,0 +1,15 @@
+nextflow_pipeline {
+    name "Test pipeline variant_panel"
+    script "../main.nf"
+    profile "test"
+
+    test("synthetic data: all three genotypes match the truth set") {
+        when { params { outdir = "$outputDir" } }
+        then {
+            assert workflow.success
+            def lines = path("$outputDir/demo.truth.tsv").readLines()
+            assert lines.size() == 4
+            assert lines.tail().every { it.endsWith("\tmatch") }
+        }
+    }
+}

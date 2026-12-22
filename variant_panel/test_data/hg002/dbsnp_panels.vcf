@@ -1,0 +1,53 @@
+##fileformat=VCFv4.1
+##contig=<ID=chr1,length=248956422,assembly=20>
+##contig=<ID=chr2,length=242193529,assembly=20>
+##contig=<ID=chr3,length=198295559,assembly=20>
+##contig=<ID=chr4,length=190214555,assembly=20>
+##contig=<ID=chr5,length=181538259,assembly=20>
+##contig=<ID=chr6,length=170805979,assembly=20>
+##contig=<ID=chr7,length=159345973,assembly=20>
+##contig=<ID=chr8,length=145138636,assembly=20>
+##contig=<ID=chr9,length=138394717,assembly=20>
+##contig=<ID=chr10,length=133797422,assembly=20>
+##contig=<ID=chr11,length=135086622,assembly=20>
+##contig=<ID=chr12,length=133275309,assembly=20>
+##contig=<ID=chr13,length=114364328,assembly=20>
+##contig=<ID=chr14,length=107043718,assembly=20>
+##contig=<ID=chr15,length=101991189,assembly=20>
+##contig=<ID=chr16,length=90338345,assembly=20>
+##contig=<ID=chr17,length=83257441,assembly=20>
+##contig=<ID=chr18,length=80373285,assembly=20>
+##contig=<ID=chr19,length=58617616,assembly=20>
+##contig=<ID=chr20,length=64444167,assembly=20>
+##contig=<ID=chr21,length=46709983,assembly=20>
+##contig=<ID=chr22,length=50818468,assembly=20>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr2	135851076	rs4988235	G	A	.	.	.
+chr4	99318162	rs1229984	T	C	.	.	.
+chr7	17244953	rs4410790	T	C	.	.	.
+chr7	17247482	rs6968554	A	G	.	.	.
+chr7	75986787	rs17685	G	A	.	.	.
+chr7	141972804	rs10246939	T	C	.	.	.
+chr7	141972905	rs1726866	G	A	.	.	.
+chr7	141973545	rs713598	C	G	.	.	.
+chr8	18400194	rs1801279	G	A	.	.	.
+chr8	18400285	rs1041983	C	T	.	.	.
+chr8	18400344	rs1801280	T	C	.	.	.
+chr8	18400484	rs1799929	C	T	.	.	.
+chr8	18400593	rs1799930	G	A	.	.	.
+chr8	18400806	rs1208	G	A	.	.	.
+chr8	18400860	rs1799931	G	A	.	.	.
+chr11	6868417	rs72921001	C	A	.	.	.
+chr12	111803962	rs671	G	A	.	.	.
+chr15	74727108	rs2470893	C	T	.	.	.
+chr15	74735539	rs2472297	C	T	.	.	.
+chr15	74745879	rs2069514	G	A	.	.	.
+chr15	74747271	rs35694136	AT	A	.	.	.
+chr15	74749000	rs2069526	T	G	.	.	.
+chr15	74749010	rs12720461	C	T	.	.	.
+chr15	74749576	rs762551	C	A	.	.	.
+chr15	74751897	rs2472304	G	A	.	.	.
+chr19	48756272	rs838133	A	G	.	.	.
+chr20	44651586	rs73598374	C	T	.	.	.
+chr22	24429543	rs2298383	C	T	.	.	.
+chr22	24441333	rs5751876	T	C	.	.	.

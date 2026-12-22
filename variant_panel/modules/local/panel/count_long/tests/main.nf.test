@@ -1,0 +1,23 @@
+nextflow_process {
+    name "Test Process PANEL_COUNT_LONG"
+    script "../main.nf"
+    process "PANEL_COUNT_LONG"
+
+    test("synthetic data") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/test_data/synthetic/intermediate/demo.sites.tsv", checkIfExists: true) ]
+                input[1] = [ file("${projectDir}/test_data/synthetic/long.bam", checkIfExists: true), file("${projectDir}/test_data/synthetic/long.bam.bai", checkIfExists: true) ]
+                input[2] = []
+                """
+            }
+        }
+        then {
+            assert process.success
+            def lines = path(process.out.counts[0][1]).readLines()
+            assert lines.contains("syn1\t10\t10\t0")
+            assert lines.contains("syn3\t10\t10\t0")
+        }
+    }
+}

@@ -1,0 +1,42 @@
+name: "panel_count_long"
+description: "Long-read allele counts per panel site and the allele carried by each read"
+keywords:
+  - variant panel
+  - genotype
+tools:
+  - "pysam":
+      description: "pysam"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: "e.g. [ id:'caffeine' ]"
+    - sites:
+        type: file
+        description: "Sites TSV"
+  - - aln:
+        type: file
+        description: "BAM or CRAM"
+    - index:
+        type: file
+        description: "bai or crai"
+  - - fasta:
+        type: file
+        description: "Reference, only needed for CRAM; [] otherwise"
+output:
+  counts:
+    - - meta:
+          type: map
+          description: "Sample or panel information"
+      - ${prefix}.long.tsv:
+          type: file
+          description: "rsid, long_ref, long_alt, long_other"
+  reads:
+    - - meta:
+          type: map
+          description: "Sample or panel information"
+      - ${prefix}.reads.tsv:
+          type: file
+          description: "read, rsid, allele"
+authors:
+  - "@SergioVargasRamirez"

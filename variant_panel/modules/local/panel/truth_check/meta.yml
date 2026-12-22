@@ -1,0 +1,35 @@
+name: "panel_truth_check"
+description: "Compare panel genotypes with a truth set inside its benchmark regions"
+keywords:
+  - variant panel
+  - genotype
+tools:
+  - "pysam":
+      description: "pysam"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: "e.g. [ id:'caffeine' ]"
+    - table:
+        type: file
+        description: "Panel table"
+  - - truth:
+        type: file
+        description: "Truth VCF"
+    - tbi:
+        type: file
+        description: "Index"
+  - - bed:
+        type: file
+        description: "Benchmark regions"
+output:
+  result:
+    - - meta:
+          type: map
+          description: "Sample or panel information"
+      - ${prefix}.truth.tsv:
+          type: file
+          description: "rsid, short_gt, truth_gt, result"
+authors:
+  - "@SergioVargasRamirez"

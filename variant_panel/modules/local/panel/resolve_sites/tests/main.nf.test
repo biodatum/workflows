@@ -1,0 +1,22 @@
+nextflow_process {
+    name "Test Process PANEL_RESOLVE_SITES"
+    script "../main.nf"
+    process "PANEL_RESOLVE_SITES"
+
+    test("synthetic data") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/test_data/synthetic/demo.tsv", checkIfExists: true) ]
+                input[1] = file("${projectDir}/test_data/synthetic/dbsnp.vcf", checkIfExists: true)
+                """
+            }
+        }
+        then {
+            assert process.success
+            def lines = path(process.out.sites[0][1]).readLines()
+            assert lines.size() == 3
+            assert lines[2] == "syn3\tchrT\t200\tAT\tA"
+        }
+    }
+}

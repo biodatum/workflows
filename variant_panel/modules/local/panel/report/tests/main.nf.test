@@ -1,0 +1,22 @@
+nextflow_process {
+    name "Test Process PANEL_REPORT"
+    script "../main.nf"
+    process "PANEL_REPORT"
+
+    test("synthetic data") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/test_data/synthetic/demo.tsv", checkIfExists: true), file("${projectDir}/test_data/synthetic/intermediate/demo.sites.tsv", checkIfExists: true), file("${projectDir}/test_data/synthetic/intermediate/demo.short.tsv", checkIfExists: true), file("${projectDir}/test_data/synthetic/intermediate/demo.long.tsv", checkIfExists: true) ]
+                input[1] = file("${projectDir}/test_data/synthetic/mask.bed", checkIfExists: true)
+                """
+            }
+        }
+        then {
+            assert process.success
+            def lines = path(process.out.table[0][1]).readLines()
+            assert lines.size() == 4
+            assert lines.tail().every { it.contains("agree\tyes") }
+        }
+    }
+}

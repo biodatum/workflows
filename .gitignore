@@ -1,0 +1,6 @@
+.nf-test/
+.nf-test.log
+.nextflow*
+work/
+results/
+test_data/hg002/data/

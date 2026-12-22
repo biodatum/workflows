@@ -1,0 +1,38 @@
+name: "panel_report"
+description: "One table per panel: genotypes from both read types, agreement and mask flag"
+keywords:
+  - variant panel
+  - genotype
+tools:
+  - "pysam":
+      description: "pysam"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: "e.g. [ id:'caffeine' ]"
+    - panel:
+        type: file
+        description: "Panel TSV"
+    - sites:
+        type: file
+        description: "Sites TSV"
+    - short_tsv:
+        type: file
+        description: "Short-read genotypes"
+    - long_tsv:
+        type: file
+        description: "Long-read counts"
+  - - mask:
+        type: file
+        description: "BED of reliable regions"
+output:
+  table:
+    - - meta:
+          type: map
+          description: "Sample or panel information"
+      - ${prefix}.panel.tsv:
+          type: file
+          description: "Joined panel table"
+authors:
+  - "@SergioVargasRamirez"
