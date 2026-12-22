@@ -56,8 +56,7 @@ If a module exists in nf-core, use that one.
 - Nothing is pushed or released without review.
 
 ## 8. Current state and gaps
-- `variant_panel` predates these rules: hand-written, with all six modules inside the workflow. Four of them (`variants/resolvesites`,
-  `genotypegvcf`, `countlong`, `haplotypes`) are prepared as `nf-modules` modules, not yet released; `report` and `truth_check` are glue.
+- `variant_panel` is hand-written and uses four `variants/*` modules from `nf-modules` v0.3.0; `report` and `truth_check` are its glue.
   It becomes a template later, when the builder can express it.
 - The test for diagram against generated code does not exist yet.
 - The builder cannot yet express: GVCF or aligned long reads as sample inputs, running every panel against every sample, a step that runs only

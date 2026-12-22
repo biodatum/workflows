@@ -12,6 +12,10 @@ The synthetic data contain the awkward cases: a site inside a GVCF reference blo
 
 Tests (module and pipeline): `nf-test test --profile +docker`
 
+## Modules
+The single-step modules (`variants/*`) come from [biodatum/nf-modules](https://github.com/biodatum/nf-modules), pinned in `modules.json`.
+`modules/local` holds the glue that only makes sense here (`report`, `truth_check`).
+
 ## Public data: Genome in a Bottle HG002
     variant_panel/test_data/hg002/download_data.sh GRCh38_no_alt.fasta    # needs samtools, bcftools, bedtools, gatk
     nextflow run variant_panel -profile test_hg002,mamba

@@ -1,9 +1,9 @@
 #!/usr/bin/env nextflow
 // Curated variant panels: the same steps for any topic; a new topic is a new panel TSV.
-include { PANEL_RESOLVE_SITES } from './modules/local/panel/resolve_sites/main'
-include { PANEL_GENOTYPE_GVCF } from './modules/local/panel/genotype_gvcf/main'
-include { PANEL_COUNT_LONG }    from './modules/local/panel/count_long/main'
-include { PANEL_HAPLOTYPES }    from './modules/local/panel/haplotypes/main'
+include { VARIANTS_RESOLVESITES } from './modules/biodatum/variants/resolvesites/main'
+include { VARIANTS_GENOTYPEGVCF } from './modules/biodatum/variants/genotypegvcf/main'
+include { VARIANTS_COUNTLONG } from './modules/biodatum/variants/countlong/main'
+include { VARIANTS_HAPLOTYPES } from './modules/biodatum/variants/haplotypes/main'
 include { PANEL_REPORT }        from './modules/local/panel/report/main'
 include { PANEL_TRUTH_CHECK }   from './modules/local/panel/truth_check/main'
 
@@ -15,12 +15,12 @@ workflow {
     long_aln = [ file(params.long_aln, checkIfExists: true), file(params.long_aln + (params.long_aln.endsWith('.cram') ? '.crai' : '.bai'), checkIfExists: true) ]
     mask     = file(params.mask, checkIfExists: true)
 
-    PANEL_RESOLVE_SITES( panels, file(params.dbsnp, checkIfExists: true) )
-    sites = PANEL_RESOLVE_SITES.out.sites
-    PANEL_GENOTYPE_GVCF( sites, gvcf )
-    PANEL_COUNT_LONG( sites, long_aln, params.ref ? file(params.ref, checkIfExists: true) : [] )
-    PANEL_HAPLOTYPES( panels.join(sites).join(PANEL_COUNT_LONG.out.reads) )
-    PANEL_REPORT( panels.join(sites).join(PANEL_GENOTYPE_GVCF.out.genotypes).join(PANEL_COUNT_LONG.out.counts), mask )
+    VARIANTS_RESOLVESITES( panels, file(params.dbsnp, checkIfExists: true) )
+    sites = VARIANTS_RESOLVESITES.out.sites
+    VARIANTS_GENOTYPEGVCF( sites, gvcf )
+    VARIANTS_COUNTLONG( sites, long_aln, params.ref ? file(params.ref, checkIfExists: true) : [] )
+    VARIANTS_HAPLOTYPES( panels.join(sites).join(VARIANTS_COUNTLONG.out.reads) )
+    PANEL_REPORT( panels.join(sites).join(VARIANTS_GENOTYPEGVCF.out.genotypes).join(VARIANTS_COUNTLONG.out.counts), mask )
     if (params.truth_vcf) {
         PANEL_TRUTH_CHECK( PANEL_REPORT.out.table, [ file(params.truth_vcf, checkIfExists: true), file(params.truth_vcf + '.tbi', checkIfExists: true) ], mask )
     }

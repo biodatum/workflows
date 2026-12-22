@@ -2,7 +2,7 @@
 # Public GIAB HG002 slices around the panel sites (+-1 kb) and a GVCF of them. Needs samtools, bcftools, bedtools and gatk on PATH.
 # Usage: download_data.sh <GRCh38 no-alt fasta, with .fai and .dict>
 set -euo pipefail
-ref=$(readlink -f "$1"); here=$(dirname "$(readlink -f "$0")"); mkdir "$here/data"; cd "$here/data"
+ref=$(readlink -f "$1"); here=$(dirname "$(readlink -f "$0")"); mkdir -p "$here/data"; cd "$here/data"
 G=https://giab.s3.amazonaws.com; T=$G/data/AshkenazimTrio/HG002_NA24385_son
 SHORT=$T/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.GRCh38.60x.1.bam
 LONG=$T/UCSC_Ultralong_OxfordNanopore_Promethion/HG002_GRCh38_ONT-UL_UCSC_20200508.phased.bam

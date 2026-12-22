@@ -1,0 +1,32 @@
+{
+  "name": "variant_panel",
+  "homePage": "https://github.com/biodatum/workflows",
+  "repos": {
+    "https://github.com/biodatum/nf-modules.git": {
+      "modules": {
+        "biodatum": {
+          "variants/countlong": {
+            "branch": "main",
+            "git_sha": "28c045eae06945052797d069e75530706e8c6dee",
+            "installed_by": ["modules"]
+          },
+          "variants/genotypegvcf": {
+            "branch": "main",
+            "git_sha": "28c045eae06945052797d069e75530706e8c6dee",
+            "installed_by": ["modules"]
+          },
+          "variants/haplotypes": {
+            "branch": "main",
+            "git_sha": "28c045eae06945052797d069e75530706e8c6dee",
+            "installed_by": ["modules"]
+          },
+          "variants/resolvesites": {
+            "branch": "main",
+            "git_sha": "28c045eae06945052797d069e75530706e8c6dee",
+            "installed_by": ["modules"]
+          }
+        }
+      }
+    }
+  }
+}
