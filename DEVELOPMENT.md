@@ -64,3 +64,16 @@ If a module exists in nf-core, use that one.
 
 ## 9. Open questions
 - Who decides borderline module-or-glue cases, and where is the decision noted?
+
+## 10. Open tasks
+### Add `variant_panel` to the builder (open since 2026-12-22, not scheduled)
+Done when the workflow can be picked in the builder, its generated project matches the diagram and it has a recorded run on public data.
+
+- [ ] Builder: GVCF and aligned long reads (with index) as sample inputs.
+- [ ] Builder: run every panel against every sample.
+- [ ] Builder: a step that runs only when a file is given (`truth_check`).
+- [ ] Builder: take glue modules (`report`, `truth_check`) from `workflows`.
+- [ ] Builder: catalogue entries for `variants/resolvesites`, `genotypegvcf`, `countlong`, `haplotypes` and the two glue steps.
+- [ ] Workflow diagram and generated code in `workflows`, replacing the hand-written `main.nf`.
+- [ ] Test that fails when the generated code no longer matches its diagram (all workflows).
+- [ ] Run with real tools on the public HG002 data and record it.
