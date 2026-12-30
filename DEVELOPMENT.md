@@ -55,6 +55,8 @@ This is a judgement call, taken for each new step.
 Decided 2026-12-30: a hand-written workflow can be published here even if the builder cannot draw it. It is still standard Nextflow or
 Snakemake. This replaces the rule of 2026-12-22 that every new workflow must be drawable.
 
+Decided 2026-12-30: templates stay in the builder, and glue of a workflow drawn there is defined in its `spec/tools/`, never exported as a Brick.
+
 ## 7. Public repositories
 - All of these repositories are public: no personal genomes, sample identifiers, local paths or results from private data, in files or history.
 - Test data are public or synthetic. Check before pushing.
@@ -67,8 +69,6 @@ Snakemake. This replaces the rule of 2026-12-22 that every new workflow must be 
   when a file is given, splitting by chromosome and gathering.
 
 ## 9. Open questions
-- Where do templates live? On 2026-12-22 they were to move here, with the builder pinning a commit. They are still in the builder.
-- Where does glue live for a workflow drawn in the builder?
 - Who decides borderline tool-or-glue cases, and where is the decision noted?
 
 ## 10. Open tasks
